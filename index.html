@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implement One Time Pad Cipher</title>
+    <link rel="stylesheet" href="style.css">
+</head>w
+<body>
+<header>
+    <div class="header-left">
+        <img src="./crypto.jpg" alt="IIITH Virtual Labs Logo" class="logo">
+        <span>Virtual Labs<br><small>An MoE Govt of India Initiative</small></span>
+    </div>
+    <div class="header-right">
+        <button class="btn" onclick="openRating()">Rate Me</button>
+        <button class="btn" onclick="openBugReport()">Report a Bug</button>
+    </div>
+</header>
+
+<div class="page-title">
+    <h2>Computer Science and Engineering &gt; Cryptography &gt; Experiments</h2>
+    <h1>Implement One Time Pad Cipher</h1>
+</div>
+
+<div class="container">
+    <nav class="sidebar">
+        <ul>
+            <li onclick="showSection('aim')" class="active">Aim</li>
+            <li onclick="showSection('theory')">Theory</li>
+            <li onclick="showSection('objective')">Objective</li>
+            <li onclick="showSection('procedure')">Procedure</li>
+            <li onclick="showSection('simulation')">Simulation</li>
+            <li onclick="showSection('assignment')">Assignment</li>
+            <li onclick="showSection('references')">References</li>
+            <li onclick="showSection('feedback')">Feedback</li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section id="aim" class="section active">
+            <h2>Aim</h2>
+            <p>To implement and understand the working of the One-Time Pad (OTP) Cipher, a classical cryptographic algorithm that provides perfect secrecy.</p>
+        </section>
+
+        <section id="theory" class="section">
+            <h2>Theory</h2>
+            <p>The One-Time Pad (OTP) is a symmetric encryption technique introduced by Gilbert Vernam in 1917.</p>
+            <ul>
+                <li>It uses a random key (pad) that is as long as the plaintext.</li>
+                <li>Each character of the plaintext is combined with the corresponding character of the key using modular addition (XOR in binary form).</li>
+                <li>If the key is truly random, never reused, and kept secret, the One-Time Pad provides unbreakable security.</li>
+            </ul>
+            <p><b>Encryption Formula (for letters):</b></p>
+            <p>C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</p>
+            <p><b>Decryption Formula:</b></p>
+            <p>P<sub>i</sub> = (C<sub>i</sub> - K<sub>i</sub>) mod 26</p>
+        </section>
+
+        <section id="objective" class="section">
+            <h2>Objective</h2>
+            <p>To study the concept of perfect secrecy in cryptography.</p>
+            <p>To implement encryption and decryption using the One-Time Pad.</p>
+            <p>To demonstrate how key randomness and length affect security.</p>
+            <p>To analyze why OTP cannot be broken by brute force when properly applied.</p>
+        </section>
+
+       <section id="procedure" class="section">
+    <h2>Procedure</h2>
+    <h3>Step-by-Step Encryption and Decryption of One-Time Pad Cipher</h3>
+    <ol>
+        <li><b>Input Plaintext:</b> Enter the message you want to encrypt. Example: <i>HELLO</i>.</li>
+        <li><b>Generate Key:</b> Create a random key of the same length as the plaintext. 
+            <br>Example: Key = <i>XMCKL</i>. <b>Note:</b> Each character should be random and never reused.</li>
+        <li><b>Convert Plaintext and Key to Numbers:</b>
+            <br>Assign A=0, B=1, …, Z=25.
+            <br>Example: HELLO → [7, 4, 11, 11, 14], Key XMCKL → [23, 12, 2, 10, 11]</li>
+        <li><b>Encryption:</b> Add each plaintext number to the corresponding key number and take modulo 26.
+            <br>Formula: <i>C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</i>
+            <br>Example calculation:
+                <ul>
+                    <li>7 + 23 = 30 → 30 mod 26 = 4 → E</li>
+                    <li>4 + 12 = 16 → 16 mod 26 = Q</li>
+                    <li>11 + 2 = 13 → 13 mod 26 = N</li>
+                    <li>11 + 10 = 21 → 21 mod 26 = V</li>
+                    <li>14 + 11 = 25 → 25 mod 26 = Z</li>
+                </ul>
+            Ciphertext = <i>EQNVZ</i>
+        </li>
+        <li><b>Decryption:</b> Subtract the key number from the ciphertext number and take modulo 26.
+            <br>Formula: <i>P<sub>i</sub> = (C<sub>i</sub> - K<sub>i</sub> + 26) mod 26</i> 
+            (add 26 to avoid negative numbers)
+            <br>Example calculation:
+                <ul>
+                    <li>4 - 23 + 26 = 7 → H</li>
+                    <li>16 - 12 + 26 = 4 → E</li>
+                    <li>13 - 2 + 26 = 11 → L</li>
+                    <li>21 - 10 + 26 = 11 → L</li>
+                    <li>25 - 11 + 26 = 14 → O</li>
+                </ul>
+            Decrypted Text = <i>HELLO</i>
+        </li>
+        <li><b>Verify:</b> Compare the decrypted text with the original plaintext to ensure correctness.</li>
+        <li><b>Important Notes:</b>
+            <ul>
+                <li>The key must be random, as long as the message, and used only once.</li>
+                <li>If the same key is reused, security is compromised.</li>
+                <li>OTP provides perfect secrecy only when these conditions are met.</li>
+            </ul>
+        </li>
+    </ol>
+</section>
+
+    
+
+       <section id="simulation" class="section">
+    <h2>Simulation: One-Time Pad Cipher</h2>
+    <label for="message">Enter Message:</label>
+    <textarea id="message" placeholder="Enter plaintext..." rows="3" style="width:100%;"></textarea>
+
+    <div class="buttons">
+        <button onclick="encrypt()">Encrypt</button>
+        <button onclick="decrypt()">Decrypt</button>
+    </div>
+
+    <p><b>Random Key Used:</b> <span id="usedKey"></span></p>
+    <p><b>Ciphertext (Base64 Encoded):</b> <span id="cipher"></span></p>
+    <p><b>Decrypted Text:</b> <span id="decrypted"></span></p>
+</section>
+
+
+
+
+      <section id="assignment" class="section">
+  <h2>Assignment</h2>
+  <h3>Quiz: Test Your Knowledge</h3>
+  <form id="otpQuiz">
+    
+    <div class="quiz-box">
+      <div class="question">1. What is the main feature of the One-Time Pad?</div>
+      <div class="option-grid">
+        <label><input type="radio" name="q1" value="a"><span class="option">A. Uses short keys repeatedly</span></label>
+        <label><input type="radio" name="q1" value="b"><span class="option">B. Uses random keys as long as the message</span></label>
+        <label><input type="radio" name="q1" value="c"><span class="option">C. Works only with numbers</span></label>
+        <label><input type="radio" name="q1" value="d"><span class="option">D. Uses public and private keys</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="question">2. Who introduced the concept of the One-Time Pad?</div>
+      <div class="option-grid">
+        <label><input type="radio" name="q2" value="a"><span class="option">A. Claude Shannon</span></label>
+        <label><input type="radio" name="q2" value="b"><span class="option">B. Gilbert Vernam</span></label>
+        <label><input type="radio" name="q2" value="c"><span class="option">C. Alan Turing</span></label>
+        <label><input type="radio" name="q2" value="d"><span class="option">D. Julius Caesar</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="question">3. What operation is used in binary form of OTP encryption?</div>
+      <div class="option-grid">
+        <label><input type="radio" name="q3" value="a"><span class="option">A. AND</span></label>
+        <label><input type="radio" name="q3" value="b"><span class="option">B. OR</span></label>
+        <label><input type="radio" name="q3" value="c"><span class="option">C. XOR</span></label>
+        <label><input type="radio" name="q3" value="d"><span class="option">D. NOT</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="question">4. Why must the OTP key never be reused?</div>
+      <div class="option-grid">
+        <label><input type="radio" name="q4" value="a"><span class="option">A. It makes encryption slower</span></label>
+        <label><input type="radio" name="q4" value="b"><span class="option">B. It reduces randomness and reveals patterns</span></label>
+        <label><input type="radio" name="q4" value="c"><span class="option">C. It changes ciphertext length</span></label>
+        <label><input type="radio" name="q4" value="d"><span class="option">D. It causes key loss</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="question">5. Which condition ensures OTP provides perfect secrecy?</div>
+      <div class="option-grid">
+        <label><input type="radio" name="q5" value="a"><span class="option">A. Key is reused</span></label>
+        <label><input type="radio" name="q5" value="b"><span class="option">B. Key is shorter than message</span></label>
+        <label><input type="radio" name="q5" value="c"><span class="option">C. Key is truly random and used once</span></label>
+        <label><input type="radio" name="q5" value="d"><span class="option">D. Message is encrypted twice</span></label>
+      </div>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+    <p id="quizResult" style="font-weight: bold; margin-top: 10px;"></p>
+  </form>
+</section>
+
+
+    <p id="quizResult" style="font-weight:bold; margin-top:10px;"></p>
+</section>
+
+        </section>
+
+        <section id="references" class="section">
+            <h2>References</h2>
+            <ul>
+        <li><a href="https://en.wikipedia.org/wiki/One-time_pad" target="_blank">Wikipedia - One-Time Pad</a></li>
+        <li><a href="https://www.tutorialspoint.com/cryptography/one_time_pad.htm" target="_blank">TutorialsPoint - One-Time Pad</a></li>
+        <li><a href="https://www.geeksforgeeks.org/one-time-pad-cryptography/" target="_blank">GeeksforGeeks - One-Time Pad</a></li>
+        <li><a href="https://www.cs.virginia.edu/~evans/cs551/s09/notes/OTP.html" target="_blank">University Notes - OTP</a></li>
+
+            </ul>
+        </section>
+
+        <section id="feedback" class="section">
+            <h2>Feedback</h2>
+            <p>Did you understand the experiment? Provide your feedback below:</p>
+            <textarea id="feedbackText" rows="4" cols="50"></textarea><br>
+            <button class="btn" onclick="submitFeedback()">Submit</button>
+        </section>
+    </main>
+</div>
+
+<!-- Rating Popup -->
+<div id="ratingPopup" class="popup">
+    <div class="popup-content">
+        <h3>Rate this Experiment</h3>
+        <div class="stars">
+            <span onclick="setRating(1)">★</span>
+            <span onclick="setRating(2)">★</span>
+            <span onclick="setRating(3)">★</span>
+            <span onclick="setRating(4)">★</span>
+            <span onclick="setRating(5)">★</span>
+        </div>
+        <button onclick="submitRating()">Submit Rating</button>
+    </div>
+</div>
+
+<!-- Bug Report Popup -->
+<div id="bugPopup" class="popup">
+    <div class="popup-content">
+        <h3>Report a Bug</h3>
+        <textarea id="bugText" rows="4" placeholder="Describe the issue..."></textarea><br>
+        <button onclick="submitBug()">Submit</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
